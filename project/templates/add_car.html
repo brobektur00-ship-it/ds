@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить автомобиль - Автосалон{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Добавить новый автомобиль</h1>
+</div>
+
+<div class="form-container">
+    <form method="POST" class="form">
+        <div class="form-group">
+            <label for="brand">Марка *</label>
+            <input type="text" id="brand" name="brand" required placeholder="Например: Toyota">
+        </div>
+
+        <div class="form-group">
+            <label for="model">Модель *</label>
+            <input type="text" id="model" name="model" required placeholder="Например: Camry">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="year">Год выпуска *</label>
+                <input type="number" id="year" name="year" required min="1950" max="2100">
+            </div>
+
+            <div class="form-group">
+                <label for="price">Цена (₽) *</label>
+                <input type="number" id="price" name="price" required step="0.01" min="0">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="color">Цвет *</label>
+                <input type="text" id="color" name="color" required placeholder="Например: Серебристый">
+            </div>
+
+            <div class="form-group">
+                <label for="mileage">Пробег (км)</label>
+                <input type="number" id="mileage" name="mileage" min="0" value="0">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Описание</label>
+            <textarea id="description" name="description" placeholder="Добавьте описание автомобиля..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">Добавить автомобиль</button>
+            <a href="{{ url_for('cars') }}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

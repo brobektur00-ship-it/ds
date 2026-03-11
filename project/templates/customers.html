@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Клиенты - Автосалон{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Клиенты</h1>
+    <a href="{{ url_for('add_customer') }}" class="btn btn-success">+ Добавить клиента</a>
+</div>
+
+{% if customers %}
+<div class="table-responsive">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Имя</th>
+                <th>Телефон</th>
+                <th>Email</th>
+                <th>Адрес</th>
+                <th>Дата добавления</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for customer in customers %}
+            <tr>
+                <td>#{{ customer.id }}</td>
+                <td>{{ customer.name }}</td>
+                <td>{{ customer.phone }}</td>
+                <td>{{ customer.email or '-' }}</td>
+                <td>{{ customer.address or '-' }}</td>
+                <td>{{ customer.created_at.strftime('%d.%m.%Y') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="no-data">Нет клиентов в базе данных.</p>
+{% endif %}
+{% endblock %}

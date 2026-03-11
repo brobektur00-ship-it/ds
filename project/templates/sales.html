@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Продажи - Автосалон{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Продажи</h1>
+    <a href="{{ url_for('add_sale') }}" class="btn btn-warning">+ Зарегистрировать продажу</a>
+</div>
+
+{% if sales %}
+<div class="table-responsive">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Автомобиль</th>
+                <th>Клиент</th>
+                <th>Цена продажи</th>
+                <th>Дата продажи</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sale in sales %}
+            <tr>
+                <td>#{{ sale.id }}</td>
+                <td>{{ sale.car.brand }} {{ sale.car.model }} ({{ sale.car.year }})</td>
+                <td>{{ sale.customer.name }}</td>
+                <td><span class="price">{{ "%.2f"|format(sale.sale_price) }} ₽</span></td>
+                <td>{{ sale.sale_date.strftime('%d.%m.%Y %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="no-data">Нет записей о продажах.</p>
+{% endif %}
+{% endblock %}

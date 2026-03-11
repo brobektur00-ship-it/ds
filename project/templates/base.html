@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Автосалон{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🚗 Автосалон</h1>
+            <ul class="nav-menu">
+                <li><a href="{{ url_for('index') }}">Главная</a></li>
+                <li><a href="{{ url_for('cars') }}">Автомобили</a></li>
+                <li><a href="{{ url_for('customers') }}">Клиенты</a></li>
+                <li><a href="{{ url_for('sales') }}">Продажи</a></li>
+                <li><a href="{{ url_for('statistics') }}">Статистика</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Автосалон. Все права защищены.</p>
+    </footer>
+</body>
+</html>

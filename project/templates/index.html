@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <h1>Добро пожаловать в Автосалон</h1>
+    <p>Лучший выбор автомобилей на рынке</p>
+</section>
+
+<section class="dashboard">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Всего автомобилей</h3>
+            <p class="stat-number">{{ total_cars }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Доступно</h3>
+            <p class="stat-number">{{ available_cars }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Продажи</h3>
+            <p class="stat-number">{{ total_sales }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="featured">
+    <h2>Быстрые ссылки</h2>
+    <div class="button-group">
+        <a href="{{ url_for('cars') }}" class="btn btn-primary">Просмотреть автомобили</a>
+        <a href="{{ url_for('add_car') }}" class="btn btn-success">Добавить автомобиль</a>
+        <a href="{{ url_for('add_customer') }}" class="btn btn-info">Добавить клиента</a>
+        <a href="{{ url_for('add_sale') }}" class="btn btn-warning">Зарегистрировать продажу</a>
+    </div>
+</section>
+{% endblock %}

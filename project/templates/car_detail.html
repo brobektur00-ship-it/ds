@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}{{ car.brand }} {{ car.model }} - Автосалон{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <a href="{{ url_for('cars') }}" class="btn btn-secondary">← Назад</a>
+    <h1>{{ car.brand }} {{ car.model }}</h1>
+</div>
+
+<div class="car-detail">
+    <div class="detail-section">
+        <h2>Основная информация</h2>
+        <table class="detail-table">
+            <tr>
+                <td><strong>Марка:</strong></td>
+                <td>{{ car.brand }}</td>
+            </tr>
+            <tr>
+                <td><strong>Модель:</strong></td>
+                <td>{{ car.model }}</td>
+            </tr>
+            <tr>
+                <td><strong>Год выпуска:</strong></td>
+                <td>{{ car.year }}</td>
+            </tr>
+            <tr>
+                <td><strong>Цвет:</strong></td>
+                <td>{{ car.color }}</td>
+            </tr>
+            <tr>
+                <td><strong>Пробег:</strong></td>
+                <td>{{ car.mileage }} км</td>
+            </tr>
+            <tr>
+                <td><strong>Цена:</strong></td>
+                <td><span class="price-large">{{ "%.2f"|format(car.price) }} ₽</span></td>
+            </tr>
+            <tr>
+                <td><strong>Статус:</strong></td>
+                <td>
+                    <span class="status {% if car.status == 'available' %}status-available{% else %}status-sold{% endif %}">
+                        {% if car.status == 'available' %}Доступен{% else %}Продан{% endif %}
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td><strong>Дата добавления:</strong></td>
+                <td>{{ car.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+            </tr>
+        </table>
+    </div>
+
+    {% if car.description %}
+    <div class="detail-section">
+        <h2>Описание</h2>
+        <p>{{ car.description }}</p>
+    </div>
+    {% endif %}
+
+    {% if car.status == 'available' %}
+    <div class="detail-section">
+        <a href="{{ url_for('add_sale') }}" class="btn btn-warning">Зарегистрировать продажу</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

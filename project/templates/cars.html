@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Автомобили - Автосалон{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Автомобили</h1>
+    <a href="{{ url_for('add_car') }}" class="btn btn-success">+ Добавить автомобиль</a>
+</div>
+
+<div class="filter-section">
+    <a href="{{ url_for('cars', status='all') }}" class="filter-btn">Все</a>
+    <a href="{{ url_for('cars', status='available') }}" class="filter-btn">Доступные</a>
+    <a href="{{ url_for('cars', status='sold') }}" class="filter-btn">Проданные</a>
+</div>
+
+{% if cars %}
+<div class="cars-grid">
+    {% for car in cars %}
+    <div class="car-card">
+        <div class="car-header">
+            <h3>{{ car.brand }} {{ car.model }}</h3>
+            <span class="status {% if car.status == 'available' %}status-available{% else %}status-sold{% endif %}">
+                {% if car.status == 'available' %}Доступен{% else %}Продан{% endif %}
+            </span>
+        </div>
+        <div class="car-info">
+            <p><strong>Год:</strong> {{ car.year }}</p>
+            <p><strong>Цвет:</strong> {{ car.color }}</p>
+            <p><strong>Пробег:</strong> {{ car.mileage }} км</p>
+            <p><strong>Цена:</strong> <span class="price">{{ "%.2f"|format(car.price) }} ₽</span></p>
+        </div>
+        {% if car.description %}
+        <p class="description">{{ car.description[:100] }}...</p>
+        {% endif %}
+        <a href="{{ url_for('car_detail', car_id=car.id) }}" class="btn btn-primary">Подробнее</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="no-data">Нет автомобилей в базе данных.</p>
+{% endif %}
+{% endblock %}

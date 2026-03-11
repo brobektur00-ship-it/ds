@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Статистика - Автосалон{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Статистика</h1>
+</div>
+
+<div class="stats-grid large">
+    <div class="stat-card">
+        <h3>Всего автомобилей</h3>
+        <p class="stat-number">{{ total_cars }}</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>Доступно</h3>
+        <p class="stat-number">{{ available_cars }}</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>Продано</h3>
+        <p class="stat-number">{{ sold_cars }}</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>Клиентов</h3>
+        <p class="stat-number">{{ total_customers }}</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>Всего продаж</h3>
+        <p class="stat-number">{{ total_sales }}</p>
+    </div>
+    
+    <div class="stat-card">
+        <h3>Общий доход</h3>
+        <p class="stat-number price">{{ "%.2f"|format(total_revenue) }} ₽</p>
+    </div>
+</div>
+
+{% if total_sales > 0 %}
+<div class="stat-card full-width">
+    <h3>Информация о продажах</h3>
+    <p>Средняя цена продажи: <strong>{{ "%.2f"|format(total_revenue / total_sales) }} ₽</strong></p>
+    <p>Процент продаж: <strong>{{ "%.1f"|format(sold_cars / total_cars * 100 if total_cars > 0 else 0) }}%</strong></p>
+</div>
+{% endif %}
+{% endblock %}

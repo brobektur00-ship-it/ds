@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Зарегистрировать продажу - Автосалон{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Зарегистрировать новую продажу</h1>
+</div>
+
+<div class="form-container">
+    <form method="POST" class="form">
+        <div class="form-group">
+            <label for="car_id">Автомобиль *</label>
+            <select id="car_id" name="car_id" required>
+                <option value="">Выберите автомобиль</option>
+                {% for car in cars %}
+                <option value="{{ car.id }}">{{ car.brand }} {{ car.model }} ({{ car.year }}) - {{ "%.2f"|format(car.price) }} ₽</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="customer_id">Клиент *</label>
+            <select id="customer_id" name="customer_id" required>
+                <option value="">Выберите клиента</option>
+                {% for customer in customers %}
+                <option value="{{ customer.id }}">{{ customer.name }} ({{ customer.phone }})</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="sale_price">Цена продажи (₽) *</label>
+            <input type="number" id="sale_price" name="sale_price" required step="0.01" min="0">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-warning">Зарегистрировать продажу</button>
+            <a href="{{ url_for('sales') }}" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
